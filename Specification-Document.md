@@ -93,6 +93,10 @@ flowchart LR
     - ProgressIndicator.tsx // Shows processing progress and status
     - ExportOptions.tsx     // Manages export as zip or concatenated document
     - AdBanner.tsx          // Renders ad placements in designated UI areas
+  /hooks
+    - useFileProcessing.ts  // Manages the overall state of a cleaning job
+    - useWorkerManager.ts   // Encapsulates the logic for creating, communicating, and terminating the processing Web Worker
+    - useConfiguration.ts   // Manages persistent or global user settings that aren't specific to a single processing job
   /modules
     - fileProcessing.ts     // Central orchestration for file processing tasks
     - gitignoreFilter.ts    // Applies user and standard gitignore rules
