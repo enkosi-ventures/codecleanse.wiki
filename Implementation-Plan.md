@@ -79,6 +79,8 @@ flowchart TD
 
 #### **6. Tests**
 Tests will be written and executed using vitest.
+Unit tests will be implemented in files named `*.test.ts(x)` co-located with their corresponding source files in `/src`.
+Component and hook tests will utilize `@testing-library/react`.
 
 - **Unit Tests:**  
   - Test file upload parsing and validation.
