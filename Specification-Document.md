@@ -60,6 +60,7 @@
 - **Framework:**  
   - **React:** For a component-based, responsive UI.
 - **Key Dependencies:**
+  - **Material UI:** For pre-built UI components and styling.
   - **JSZip:** For generating zip archives.
   - **Micromatch:** For processing gitignore rules.
   - **Web Workers:** To offload intensive processing tasks.
@@ -104,7 +105,8 @@ flowchart LR
     - api.ts                // Utility functions for ad integration and API handling
     - storage.ts            // Helper functions for IndexedDB/local storage
   /styles
-    - main.css              // Main stylesheet for the UI
+    - theme.ts              // Material UI theme specification
+    - index.css             // For essential global definitions like fonts (all else handled by MUI styling)
   App.tsx                   // Main React component
   index.tsx                 // Application entry point
   vite-env.d.ts             // Vite TS type definitions
