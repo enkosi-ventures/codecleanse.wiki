@@ -108,7 +108,7 @@ flowchart LR
     - theme.ts              // Material UI theme specification
     - index.css             // For essential global definitions like fonts (all else handled by MUI styling)
   App.tsx                   // Main React component
-  index.tsx                 // Application entry point
+  main.tsx                  // Application entry point
   vite-env.d.ts             // Vite TS type definitions
 ```
 
@@ -175,7 +175,7 @@ flowchart LR
 ### Testing Strategy
 
 - **Unit Testing:**  
-  - Write tests for individual modules (e.g., gitignoreFilter.js, sensitiveScanner.js, exportEngine.js) using frameworks like Jest.
+  - Write tests for individual modules (e.g., gitignoreFilter.js, sensitiveScanner.js, exportEngine.js) using Vitest.
 - **Integration Testing:**  
   - Validate interactions between file upload, processing engine, and export engine.
   - Ensure UI components correctly update based on processing state.
