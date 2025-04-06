@@ -45,9 +45,9 @@ flowchart TD
     - `ExportOptions.tsx` (export controls)  
     - `AdBanner.tsx` (ad placement)
   - **Hooks:**
-    - `/hooks/useFileProcessing.ts`: Manages the state machine for a single cleaning job (status, files, configuration used, overrides, results) and orchestrates worker interaction via `useWorkerManager`.
-    - `/hooks/useWorkerManager.ts`: Manages the Web Worker lifecycle and provides a typed interface for communication (sending tasks, receiving messages).
-    - `/hooks/useConfiguration.ts`: Manages global/persistent user settings (e.g., preferred export format).
+    - `/hooks/useFileProcessing.ts`: Manages the state machine for a single cleaning job (status, files, configuration used, overrides, results) and orchestrates worker interaction via `useWorkerManager`
+    - `/hooks/useWorkerManager.ts`: Manages the Web Worker lifecycle and provides a typed interface for communication (sending tasks, receiving messages)
+    - `/hooks/useConfiguration.ts`: Manages global/persistent user settings (e.g., preferred export format)
   - **Modules:**  
     - `/modules/fileProcessing.ts` (orchestration of processing tasks)  
     - `/modules/gitignoreFilter.ts` (applies gitignore rules)  
@@ -60,7 +60,9 @@ flowchart TD
     - `/utils/api.ts` (ad integration helpers)  
     - `/utils/storage.ts` (IndexedDB/local storage utilities)
   - **Entry Points & Styles:**  
-    - `App.tsx`, `main.tsx`, `styles/Theme.ts` and `styles/index.css`.
+    - `App.tsx`, `main.tsx`, `styles/Theme.ts` and `styles/index.css`
+  - **Continuous Integration (CI):**
+    - `.github/workflows/ci.yml` for GitHub Actions performing linting, testing (vitest --run), and building
 
 #### **5. Module Contracts & Interface Definitions**
 - **Interface Definitions:**  
@@ -132,6 +134,7 @@ Component and hook tests will utilize `@testing-library/react`.
 - **Other Notes:**  
   - Prioritize privacy by ensuring all processing is client-side.
   - Maintain a clean separation between core functionality and ad content.
+  - CI Pipeline: GitHub Actions will automate checks (lint, test, build) via npm ci, npm run lint, npm run test -- --run, npm run build.
 
 ---
 
