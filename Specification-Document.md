@@ -177,6 +177,7 @@ flowchart LR
 ## 6. Testing & Validation
 
 ### Testing Strategy
+Test files (using `.test.tsx` or `.test.ts` suffix as appropriate) will be co-located with the source files (components, hooks, modules) they are testing within the `/src` directory.
 
 - **Unit Testing:**  
   - Write tests for individual modules (e.g., gitignoreFilter.js, sensitiveScanner.js, exportEngine.js) using Vitest.
