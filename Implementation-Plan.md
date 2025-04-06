@@ -134,7 +134,11 @@ Component and hook tests will utilize `@testing-library/react`.
 - **Other Notes:**  
   - Prioritize privacy by ensuring all processing is client-side.
   - Maintain a clean separation between core functionality and ad content.
-  - CI Pipeline: GitHub Actions will automate checks (lint, test, build) via npm ci, npm run lint, npm run test -- --run, npm run build.
+  - CI Pipeline: GitHub Actions will automate checks (lint, test, build) via:
+    - `npm ci`
+    - `npm run lint`
+    - `npm run test -- --run`
+    - `npm run build`
 
 ---
 
