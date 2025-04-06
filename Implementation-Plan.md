@@ -56,12 +56,13 @@ flowchart TD
     - `/utils/api.ts` (ad integration helpers)  
     - `/utils/storage.ts` (IndexedDB/local storage utilities)
   - **Entry Points & Styles:**  
-    - `App.tsx`, `index.tsx`, `Theme.ts` and `/styles/index.css`.
+    - `App.tsx`, `main.tsx`, `styles/Theme.ts` and `styles/index.css`.
 
 #### **5. Module Contracts & Interface Definitions**
 - **Interface Definitions:**  
   - **File Processing:**  
-    - `processFiles(files: File[]): Promise<ProcessedData>`  
+    - `processFiles(files: File[]): Promise<ProcessedData>`
+        - where `ProcessedData` might be `{ filesToInclude: ProcessedFile[], removedFileCount: number, sensitiveDataFound: boolean }`
     - `applyGitignoreRules(files: File[], rules: string[]): File[]`
     - `overrideFileSelection(files: File[], selections: Record<string, boolean>): File[]`
   - **Sensitive Scanner:**  
@@ -73,6 +74,8 @@ flowchart TD
   - Errors such as `FileUploadError`, `ProcessingError`, and `ExportError` should trigger UI error messages through React Error Boundaries.
 
 #### **6. Tests**
+Tests will be written and executed using vitest.
+
 - **Unit Tests:**  
   - Test file upload parsing and validation.
   - Test gitignore rule application with multiple scenarios.
