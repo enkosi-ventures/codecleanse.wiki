@@ -7,16 +7,15 @@
   A functional MVP that allows users to upload a code directory, receive an initial analysis, and process files through the filtering and sensitive data scanning pipeline. The tool will output a cleaned repository as a downloadable zip archive or concatenated document. The UI will include basic progress feedback and unobtrusive ad placements.
 
 #### **2. Dependency Validation**
-- **Pre-Stage Requirements:**  
-  - Completed UI design mockups and finalized MVP specifications.
+- **Pre-Stage Requirements:**
   - Verified file upload capability (including directory selection using `webkitdirectory`).
-  - Integrated core libraries: React, JSZip, Micromatch, and static ad scripts.
-  - Environment configuration: Node.js/npm installed, and project scaffolding via Create React App or Vite.
-- **External Dependencies:**  
+  - Integrated core libraries: React, Material UI, JSZip, Micromatch, and static ad scripts.
+  - Environment configuration: Node.js/npm installed, and project scaffolding via create-Vite for react-ts.
+- **External Dependencies:**
   - Third-party libraries for zip generation and pattern matching.
   - Ad network scripts (e.g., Google AdSense or custom internal ad code).
 
-#### **3. Diagrams (Optional)**
+#### **3. Diagrams**
 - **Visual Aids:**  
   - **Architecture Diagram:**
   
@@ -38,26 +37,26 @@ flowchart TD
 #### **4. Touched Parts**
 - **Modules/Functionalities/Files:**  
   - **Components:**  
-    - `FileUploader.jsx` (file/directory upload)  
-    - `AnalysisDashboard.jsx` (initial analysis results)  
-    - `ConfigurationPanel.jsx` (filtering and export options)
-    - `FileOverridePanel.jsx` (hierarchical view of all files with toggles/checkboxes for user selection)
-    - `ProgressIndicator.jsx` (processing status)  
-    - `ExportOptions.jsx` (export controls)  
-    - `AdBanner.jsx` (ad placement)
+    - `FileUploader.tsx` (file/directory upload)  
+    - `AnalysisDashboard.tsx` (initial analysis results)  
+    - `ConfigurationPanel.tsx` (filtering and export options)
+    - `FileOverridePanel.tsx` (hierarchical view of all files with toggles/checkboxes for user selection)
+    - `ProgressIndicator.tsx` (processing status)  
+    - `ExportOptions.tsx` (export controls)  
+    - `AdBanner.tsx` (ad placement)
   - **Modules:**  
-    - `/modules/fileProcessing.js` (orchestration of processing tasks)  
-    - `/modules/gitignoreFilter.js` (applies gitignore rules)  
-    - `/modules/sensitiveScanner.js` (scans and obfuscates sensitive data)  
-    - `/modules/mediaBinaryFilter.js` (filters binaries, caches, media files)  
-    - `/modules/exportEngine.js` (generates zip or concatenated output)
+    - `/modules/fileProcessing.ts` (orchestration of processing tasks)  
+    - `/modules/gitignoreFilter.ts` (applies gitignore rules)  
+    - `/modules/sensitiveScanner.ts` (scans and obfuscates sensitive data)  
+    - `/modules/mediaBinaryFilter.ts` (filters binaries, caches, media files)  
+    - `/modules/exportEngine.ts` (generates zip or concatenated output)
   - **Web Workers:**  
-    - `/workers/processor.worker.js` (offloads heavy processing)
+    - `/workers/processor.worker.ts` (offloads heavy processing)
   - **Utilities:**  
-    - `/utils/api.js` (ad integration helpers)  
-    - `/utils/storage.js` (IndexedDB/local storage utilities)
+    - `/utils/api.ts` (ad integration helpers)  
+    - `/utils/storage.ts` (IndexedDB/local storage utilities)
   - **Entry Points & Styles:**  
-    - `App.jsx`, `index.jsx`, and `/styles/main.css`.
+    - `App.tsx`, `index.tsx`, `Theme.ts` and `/styles/index.css`.
 
 #### **5. Module Contracts & Interface Definitions**
 - **Interface Definitions:**  
@@ -113,9 +112,11 @@ flowchart TD
   - Implement chunked processing using Web Workers to maintain UI responsiveness.
   - Ensure the tool is compatible with all major browsers.
   - Keep ad integration unobtrusive to the core user experience.
+  - Component tests (using Vitest and likely React Testing Library) will involve interacting with MUI components, should query MUI components effectively (e.g., by role, label), and must avoid testing MUI's internal implementation details.
 - **Risks & Mitigation:**  
   - Large repositories may strain browser memory; mitigate with chunked processing and fallback messages.
   - Browser inconsistencies with the File API—provide clear user guidance and alternative upload methods.
+  - Increased bundle size from Material UI should be mitigated 
 - **Other Notes:**  
   - Prioritize privacy by ensuring all processing is client-side.
   - Maintain a clean separation between core functionality and ad content.
@@ -159,12 +160,12 @@ flowchart LR
 
 #### **4. Touched Parts**
 - **Modules/Functionalities/Files:**  
-  - Refine existing React components: Update `ProgressIndicator.jsx` for detailed metrics.
-  - Refactor `/modules/fileProcessing.js` for cancelable, chunked processing with Web Worker integration.
-  - Enhance `/workers/processor.worker.js` to support cancelable tasks.
-  - Extend `/utils/storage.js` for potential IndexedDB integration.
-  - Update `ConfigurationPanel.jsx` to include additional customization options.
-  - Modify `AdBanner.jsx` for dynamic ad switching and performance tracking.
+  - Refine existing React components: Update `ProgressIndicator.tsx` for detailed metrics.
+  - Refactor `/modules/fileProcessing.ts` for cancelable, chunked processing with Web Worker integration.
+  - Enhance `/workers/processor.worker.ts` to support cancelable tasks.
+  - Extend `/utils/storage.ts` for potential IndexedDB integration.
+  - Update `ConfigurationPanel.tsx` to include additional customization options.
+  - Modify `AdBanner.tsx` for dynamic ad switching and performance tracking.
 
 #### **5. Module Contracts & Interface Definitions**
 - **Interface Definitions:**  
@@ -249,11 +250,11 @@ flowchart LR
 
 #### **4. Touched Parts**
 - **Modules/Functionalities/Files:**  
-  - Add new React component `AdvancedConfigPanel.jsx` for advanced settings.
-  - Extend `/modules/sensitiveScanner.js` to support custom pattern input.
+  - Add new React component `AdvancedConfigPanel.tsx` for advanced settings.
+  - Extend `/modules/sensitiveScanner.ts` to support custom pattern input.
   - Create new module(s) for selective file retention logic.
   - Create a new directory `/api` containing modules that expose a minimal JavaScript API.
-  - Update `/modules/exportEngine.js` for LLM-specific formatting options.
+  - Update `/modules/exportEngine.ts` for LLM-specific formatting options.
   
 #### **5. Module Contracts & Interface Definitions**
 - **Interface Definitions:**  
@@ -301,7 +302,3 @@ flowchart LR
 - **Other Notes:**  
   - Regularly review user feedback to decide which advanced features to prioritize.
   - Monitor API usage and performance analytics to guide future iterations.
-
----
-
-This implementation plan uses your template structure—updated with the recommended changes—to outline a phased approach for developing the Code Repository Cleaner tool. Each stage details objectives, dependencies, touched files/modules, interface contracts, testing strategies, integration checkpoints, documentation, and key considerations, ensuring a comprehensive, maintainable, and performance-optimized client-side application.
