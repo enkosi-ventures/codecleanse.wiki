@@ -236,3 +236,5 @@ sequenceDiagram
   - Continuously test File API, Web Workers, and streaming features across browsers.
 - **User Experience:**  
   - Maintain a clear, non-intrusive UI that cleanly separates core functionality from ad content.
+- **Continuous Integration (CI):**
+  - A CI pipeline using GitHub Actions will be implemented to automatically run linters, tests, and production builds on pushes and pull requests, ensuring code quality and build integrity.
