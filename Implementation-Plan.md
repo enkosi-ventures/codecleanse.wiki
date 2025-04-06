@@ -36,7 +36,7 @@ flowchart TD
 
 #### **4. Touched Parts**
 - **Modules/Functionalities/Files:**  
-  - **Components:**  
+  - **Components:** (Leveraging core logic and state management from custom hooks in `/src/hooks`)
     - `FileUploader.tsx` (file/directory upload)  
     - `AnalysisDashboard.tsx` (initial analysis results)  
     - `ConfigurationPanel.tsx` (filtering and export options)
@@ -44,6 +44,10 @@ flowchart TD
     - `ProgressIndicator.tsx` (processing status)  
     - `ExportOptions.tsx` (export controls)  
     - `AdBanner.tsx` (ad placement)
+  - **Hooks:**
+    - `/hooks/useFileProcessing.ts`: Manages the state machine for a single cleaning job (status, files, configuration used, overrides, results) and orchestrates worker interaction via `useWorkerManager`.
+    - `/hooks/useWorkerManager.ts`: Manages the Web Worker lifecycle and provides a typed interface for communication (sending tasks, receiving messages).
+    - `/hooks/useConfiguration.ts`: Manages global/persistent user settings (e.g., preferred export format).
   - **Modules:**  
     - `/modules/fileProcessing.ts` (orchestration of processing tasks)  
     - `/modules/gitignoreFilter.ts` (applies gitignore rules)  
@@ -83,11 +87,13 @@ Tests will be written and executed using vitest.
   - Verify export engine outputs (zip file and concatenated document) using simulated processed data.
   - Test FileOverridePanel component to ensure that manual toggling correctly updates the selection state.
   - Test the new `overrideFileSelection` function with various scenarios (e.g., all files toggled off, mixed selections, etc.).
+  - Test the custom React hooks (`useFileProcessing`, `useWorkerManager`, `useConfiguration`) independently using `@testing-library/react`'s `renderHook` to verify their state transitions, logic, and interactions (mocking worker communication for `useFileProcessing` when testing it, mocking hook interactions when testing components).
 - **Integration Tests:**  
   - Simulate a complete user flow from file upload to export.
   - Use React Testing Library to ensure component interactions (upload → configuration → processing → export) work as expected.
   - Validate the end-to-end flow: Upload → Automatic Processing → Manual Override → Export.
   - Ensure that the final output respects both the automatic filtering and the manual overrides.
+  - Use React Testing Library (`@testing-library/react`) with `vitest` to ensure component interactions work as expected. Component tests should focus on rendering and user interaction, often mocking the custom hooks they consume (`useFileProcessing`, etc.) to isolate component logic, especially for hooks managing complex state or side effects.
 - **Edge Cases & Negative Testing:**  
   - Test handling of empty directories, extremely large files, and unsupported file types.
   - Simulate failure scenarios (e.g., file read errors) and ensure graceful degradation.
@@ -104,6 +110,7 @@ Tests will be written and executed using vitest.
 - **Internal Documentation:**  
   - Inline code comments and module-level documentation.
   - Developer guide covering module interactions and state/error management.
+  - Documentation detailing the purpose, state managed, parameters, return values, key interactions (e.g., with workers or other hooks), and usage context for the core custom hooks (`useFileProcessing`, `useWorkerManager`, `useConfiguration`).
 - **External Developer Guides:**  
   - User manual explaining how to use the tool.
   - Quick-start guide for local project setup.
@@ -169,6 +176,8 @@ flowchart LR
   - Extend `/utils/storage.ts` for potential IndexedDB integration.
   - Update `ConfigurationPanel.tsx` to include additional customization options.
   - Modify `AdBanner.tsx` for dynamic ad switching and performance tracking.
+  - Refactor `/hooks/useFileProcessing.ts` and `/hooks/useWorkerManager.ts` to integrate cancelable operations and handle detailed progress reporting from the worker.
+  - Extend `/hooks/useConfiguration.ts` or `/hooks/useFileProcessing.ts` to manage state for basic custom sensitive data patterns.
 
 #### **5. Module Contracts & Interface Definitions**
 - **Interface Definitions:**  
@@ -258,6 +267,9 @@ flowchart LR
   - Create new module(s) for selective file retention logic.
   - Create a new directory `/api` containing modules that expose a minimal JavaScript API.
   - Update `/modules/exportEngine.ts` for LLM-specific formatting options.
+  - Extend `/hooks/useConfiguration.ts` or `/hooks/useFileProcessing.ts` to manage state for advanced configuration options (custom sensitive patterns, LLM formatting choices).
+  - Note: Selective retention logic is managed within `useFileProcessing` as part of the override state established in MVP.
+  - Note: The JavaScript API in `/api` will likely interact with the core processing *modules* directly, not necessarily requiring new UI-focused hooks.
   
 #### **5. Module Contracts & Interface Definitions**
 - **Interface Definitions:**  
