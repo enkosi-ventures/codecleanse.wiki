@@ -85,6 +85,9 @@ flowchart LR
 ### C. Proposed Module / Directory Structure
 
 ```
+/.github
+  /workflows
+    - ci.yml                // CI workflow steps for Github Actions
 /src
   /components
     - FileUploader.tsx      // Handles file/directory uploads
